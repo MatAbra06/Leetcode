@@ -16,10 +16,16 @@ class Solution:
             if new_number < MIN_INT or new_number > MAX_INT:
                 return 0
 
-            if new_number >= MAX_INT // 10 and digit >= MAX_INT % 10:
+            if new_number > MAX_INT // 10:
                 return 0
 
-            if new_number <= MIN_INT // 10 and digit <= MIN_INT % 10:
+            if new_number == MAX_INT // 10 and digit > MAX_INT % 10:
+                return 0
+
+            if new_number < MIN_INT // 10: 
+                return 0
+
+            if new_number == MIN_INT and digit < MIN_INT % 10:
                 return 0
             
             new_number = new_number * 10 + x % 10
